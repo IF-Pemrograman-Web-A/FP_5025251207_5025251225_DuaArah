@@ -1,5 +1,8 @@
 # FP_5025251207_5025251225_DuaArah
 
+## Live URL
+- **URL Status:** Live
+- **Public Link:** http://duaarah.infinityfreeapp.com
 
 ## Endpoint
 
