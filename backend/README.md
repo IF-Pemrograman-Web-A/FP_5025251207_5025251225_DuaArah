@@ -42,7 +42,7 @@ backend/
         └── OrderActions.php # Checkout, pembayaran, riwayat
 ```
 
-Untuk presentasi, jelaskan alurnya begini: `routes/api.php` mencocokkan URL, `ApiController` memakai kelompok action sesuai fitur, lalu `Database.php` mengakses MySQL. `Request.php` membaca input dan `ApiResponse.php` membentuk respons JSON.
+`routes/api.php` mencocokkan URL, `ApiController` memakai kelompok action sesuai fitur, lalu `Database.php` mengakses MySQL. `Request.php` membaca input dan `ApiResponse.php` membentuk respons JSON.
 
 File `*Actions.php` memakai PHP trait: kumpulan method per fitur yang dipasang ke `ApiController`. Jadi auth, katalog, keranjang, dan pesanan bisa dijelaskan satu per satu tanpa memenuhi satu file besar.
 
