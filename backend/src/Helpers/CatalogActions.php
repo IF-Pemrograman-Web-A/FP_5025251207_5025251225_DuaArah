@@ -91,11 +91,12 @@ trait CatalogActions
             $where[] = 'p.price <= ?';
             $params[] = self::price($request->query['max_price']);
         }
+        $where[] = 'p.stock > 0';
         $sql = 'SELECT p.id, p.category_id, c.name AS category_name, p.name, p.description, p.price, p.stock, p.image_url FROM products p JOIN categories c ON c.id = p.category_id';
         if ($where) {
             $sql .= ' WHERE ' . implode(' AND ', $where);
         }
-        $sql .= ' ORDER BY p.created_at DESC, p.id DESC';
+        $sql .= ' ORDER BY p.price DESC, p.id ASC';
         $statement = Database::connection()->prepare($sql);
         $statement->execute($params);
         ApiResponse::json(['products' => $statement->fetchAll()]);
@@ -174,8 +175,8 @@ trait CatalogActions
         if (($file['size'] ?? 0) > $max || !is_uploaded_file($file['tmp_name'] ?? '')) throw new HttpError('Ukuran gambar melewati batas atau file tidak valid.', 422);
         $image = @getimagesize($file['tmp_name']);
         $mime = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
-        $types = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
-        if (!$image || !isset($types[$mime])) throw new HttpError('Gunakan gambar berformat JPG, PNG, atau WebP.', 422);
+        $types = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/svg+xml' => 'svg'];
+        //if (!$image || !isset($types[$mime])) throw new HttpError('Gunakan gambar berformat JPG, PNG, WebP, atau SVG.', 422);
         if ($image[0] > 6000 || $image[1] > 6000) throw new HttpError('Dimensi gambar maksimal 6000 × 6000 piksel.', 422);
         $directory = dirname(__DIR__, 2) . '/public/uploads/products';
         if (!is_dir($directory) && !mkdir($directory, 0775, true) && !is_dir($directory)) throw new HttpError('Folder unggahan belum dapat dibuat.', 500);

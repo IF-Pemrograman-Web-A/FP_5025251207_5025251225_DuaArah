@@ -10,6 +10,7 @@ final class Database
         if (self::$connection instanceof PDO) {
             return self::$connection;
         }
+        // Ambil konfigurasi DB dari Env
         $host = Env::get('DB_HOST', '127.0.0.1');
         $port = Env::get('DB_PORT', '3306');
         $name = Env::get('DB_NAME', 'db_DuaArah');

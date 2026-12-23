@@ -124,8 +124,8 @@ function Products() {
   function pickFile(e) {
     const f = e.target.files[0];
     if (!f) return;
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(f.type)) return toast('Gambar harus JPG, PNG, atau WebP', 'err');
-    if (f.size > 2 * 1024 * 1024) return toast('Ukuran gambar maksimal 2 MB', 'err');
+    if (!['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml'].includes(f.type)) return toast('Gambar harus JPG, PNG, WebP, atau SVG', 'err');
+    if (f.size > 1* 1024 * 1024) return toast('Ukuran gambar maksimal cuman 1 MB', 'err');
     setFile(f);
     setPreview(URL.createObjectURL(f));
   }
@@ -185,8 +185,8 @@ function Products() {
           <div className="flex items-center gap-4 sm:col-span-2">
             <ProductImage url={preview} name={edit.name} tone={edit.category_id} className="h-16 w-16 shrink-0 rounded-lg" />
             <div>
-              <label className="label" htmlFor="pi">Gambar (JPG, PNG, WebP, maksimal 2 MB)</label>
-              <input id="pi" type="file" accept="image/jpeg,image/png,image/webp" className="text-sm" onChange={pickFile} />
+              <label className="label" htmlFor="pi">Gambar (JPEG, PNG, WebP, atau SVG, maksimal 1 MB)</label>
+              <input id="pi" type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml" className="text-sm" onChange={pickFile} />
             </div>
           </div>
           <div className="flex gap-2 sm:col-span-2">

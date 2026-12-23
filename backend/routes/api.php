@@ -2,8 +2,10 @@
 declare(strict_types=1);
 
 return [
+    //cek API nyala
     ['GET', '~^/api/health$~', static fn (Request $request) => ApiController::health()],
 
+    //Register, login, logout, dan cek user aktif (me).
     ['GET', '~^/api/auth/me$~', static fn (Request $request) => ApiController::authMe()],
     ['POST', '~^/api/auth/register$~', static fn (Request $request) => ApiController::register($request)],
     ['POST', '~^/api/auth/login$~', static fn (Request $request) => ApiController::login($request)],
@@ -16,6 +18,7 @@ return [
     ['PATCH', '~^/api/admin/categories/(\d+)$~', static fn (Request $request, string $id) => ApiController::updateCategory($request, (int) $id)],
     ['DELETE', '~^/api/admin/categories/(\d+)$~', static fn (Request $request, string $id) => ApiController::deleteCategory((int) $id)],
 
+    //CRUD kategori/produk dan kelola pesanan khusus admin.
     ['GET', '~^/api/admin/products$~', static fn (Request $request) => ApiController::adminProducts()],
     ['POST', '~^/api/admin/products$~', static fn (Request $request) => ApiController::createProduct($request)],
     ['PATCH', '~^/api/admin/products/(\d+)$~', static fn (Request $request, string $id) => ApiController::updateProduct($request, (int) $id)],
@@ -27,6 +30,7 @@ return [
     ['PATCH', '~^/api/cart/items/(\d+)$~', static fn (Request $request, string $id) => ApiController::updateCartItem($request, (int) $id)],
     ['DELETE', '~^/api/cart/items/(\d+)$~', static fn (Request $request, string $id) => ApiController::removeCartItem((int) $id)],
 
+    //Riwayat order, checkout, dan konfirmasi bayar.
     ['GET', '~^/api/orders$~', static fn (Request $request) => ApiController::orders()],
     ['POST', '~^/api/orders/checkout$~', static fn (Request $request) => ApiController::checkout($request)],
     ['POST', '~^/api/orders/(\d+)/pay$~', static fn (Request $request, string $id) => ApiController::payOrder((int) $id)],

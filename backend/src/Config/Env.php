@@ -9,7 +9,7 @@ final class Env
     {
         $file = $directory . '/.env';
         if (!is_file($file)) {
-            return;
+            return; //kalau .env ga ada masih bisa
         }
         foreach (file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
             $line = trim($line);

@@ -73,8 +73,7 @@ trait OrderActions
             foreach ($items as $item) {
                 if ((int) $item['stock'] < (int) $item['quantity']) throw new HttpError('Stok ' . $item['name'] . ' tidak cukup. Pesanan belum dibayar.', 409);
             }
-            $decrement = $pdo->prepare('UPDATE products SET stock = stock - ? WHERE id = ? AND stock >= ?');
-            foreach ($items as $item) $decrement->execute([$item['quantity'], $item['product_id'], $item['quantity']]);
+    
             $save = $pdo->prepare("UPDATE orders SET payment_status = 'paid', order_status = 'processing', paid_at = CURRENT_TIMESTAMP WHERE id = ?");
             $save->execute([$id]);
             $pdo->commit();
@@ -104,6 +103,7 @@ trait OrderActions
             if (!$order) throw new HttpError('Pesanan tidak ditemukan.', 404);
             if ($status === 'completed' && $order['payment_status'] === 'paid' && $order['order_status'] === 'processing') {
                 $save = $pdo->prepare("UPDATE orders SET order_status = 'completed' WHERE id = ?");
+                $pdo->prepare('UPDATE products p JOIN order_items oi ON oi.product_id = p.id SET p.stock = p.stock - oi.quantity WHERE oi.order_id = ?')->execute([$id]);
             } elseif ($status === 'cancelled' && $order['payment_status'] === 'pending' && $order['order_status'] === 'waiting_payment') {
                 $save = $pdo->prepare("UPDATE orders SET order_status = 'cancelled', payment_status = 'cancelled' WHERE id = ?");
             } else {

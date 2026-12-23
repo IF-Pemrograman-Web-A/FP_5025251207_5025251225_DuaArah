@@ -10,7 +10,7 @@ trait CartActions
 
     public static function addCartItem(Request $request): never
     {
-        $user = self::user();
+        $user = self::user();// Pastikan user sudah login.
         $data = $request->body();
         $productId = self::integer($data['product_id'] ?? null, 'Produk');
         $quantity = self::integer($data['quantity'] ?? 1, 'Jumlah');

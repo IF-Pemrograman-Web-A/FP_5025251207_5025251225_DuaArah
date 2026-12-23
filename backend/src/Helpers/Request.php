@@ -4,15 +4,15 @@ declare(strict_types=1);
 final class Request
 {
     public function __construct(
-        public readonly string $method,
-        public readonly string $path,
-        public readonly array $query,
+        public readonly string $method, //Metode HTTP (GET, POST, PATCH, dll.)
+        public readonly string $path, //Path URL saja, misal "/api/auth/login"
+        public readonly array $query, // Parameter query dari URL ($_GET)
     ) {}
 
     public static function fromGlobals(): self
     {
         return new self(
-            strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET'),
+            strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET'), //ubah ke huruf besar, default GET kalau ga ada
             parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/',
             $_GET,
         );

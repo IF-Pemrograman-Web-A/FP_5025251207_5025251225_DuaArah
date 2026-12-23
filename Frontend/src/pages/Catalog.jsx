@@ -31,6 +31,7 @@ export default function Catalog() {
   const nav = useNavigate();
   const [cats, setCats] = useState([]);
   const [products, setProducts] = useState(null);
+  const [error,setError] = useState(false);
   const [f, setF] = useState({ q: '', category_id: '', min_price: '', max_price: '' });
   const [busy, setBusy] = useState(null);
 
@@ -40,11 +41,13 @@ export default function Catalog() {
 
   useEffect(() => {
     setProducts(null);
+    setError(false);
     const t = setTimeout(() => {
       const qs = new URLSearchParams(Object.entries(f).filter(([, v]) => v !== '')).toString();
       api.get('/products' + (qs ? '?' + qs : ''))
+
         .then((d) => setProducts(pick(d, 'products')))
-        .catch((e) => { toast(e.message, 'err'); setProducts([]); });
+        .catch((e) => { toast(e.message, 'err'); setProducts([]); setError(true); });
     }, 250); // tunggu 250 ms setelah berhenti mengetik
     return () => clearTimeout(t);
   }, [f, toast]);
@@ -81,10 +84,10 @@ export default function Catalog() {
         <input className="field" type="number" min="0" placeholder="Harga maksimum" aria-label="Harga maksimum" value={f.max_price} onChange={set('max_price')} />
       </div>
 
-      {products === null ? <Spinner /> : products.length === 0 ? (
-        <div className="mt-6"><Empty>Tidak ada menu yang cocok. Ubah kata kunci atau filter</Empty></div>
+      {products === null ? <Spinner /> : error? (
+        <div className="mt-6"><Empty>Web tidak terhubung</Empty></div>
       ) : (
-     <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+     <ul className="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
           {products.map((p) => {
             const foto = p.image_url || GAMBAR_MENU[p.name];
             return (

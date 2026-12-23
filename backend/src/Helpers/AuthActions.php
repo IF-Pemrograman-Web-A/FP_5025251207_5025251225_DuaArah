@@ -31,10 +31,10 @@ trait AuthActions
 
         $pdo = Database::connection();
         try {
-            $statement = $pdo->prepare("INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, 'customer')");
+            $statement = $pdo->prepare("INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, 'customer')");  // Siapkan insert user baru.
             $statement->execute([$name, $email, $hash]);
         } catch (PDOException $error) {
-            if ((string) $error->getCode() === '23000') {
+            if ((string) $error->getCode() === '23000') { //Kode SQLSTATE 23000 = pelanggaran unique/constraint (email duplikat)
                 throw new HttpError('Email sudah terdaftar.', 409);
             }
             throw $error;
